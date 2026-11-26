@@ -91,6 +91,7 @@ public class SecurityConfig {
         // ponytail: lista explícita + pattern fallback, evita tener que sincronizar .env con cada host
         if (origins.stream().noneMatch(o -> o.contains("127.0.0.1"))) origins.add("http://127.0.0.1:4200");
         if (origins.stream().noneMatch(o -> o.contains("localhost"))) origins.add("http://localhost:4200");
+        if (origins.stream().noneMatch(o -> o.contains("cmms.gabotoxf.com"))) origins.add("https://cmms.gabotoxf.com");
         config.setAllowedOrigins(origins);
         config.setAllowedOriginPatterns(List.of("http://localhost:*", "http://127.0.0.1:*", "https://*.vercel.app"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
